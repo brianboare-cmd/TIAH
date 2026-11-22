@@ -1,16 +1,6 @@
 "use client";
 
-import { ShoppingBag, Menu, X as XIcon } from "lucide-react";
-import { LiquidButton } from "@/components/ui/liquid-glass-button";
-import { ThemeToggle } from "./ThemeToggle";
-import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-  SheetClose,
-  SheetOverlay,
-  SheetHeader,
-} from "@/components/ui/sheet";
+import { ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface NavbarProps {
@@ -24,18 +14,9 @@ const NAV_LINKS = [
   { label: "Home", to: "home" },
   { label: "Shop", to: "store" },
   { label: "Categories", to: "categories" },
-  { label: "About", to: "about" },
 ] as const;
 
 const isActive = (to: string, activeTo: string | undefined) => to === activeTo;
-
-const navLinkClasses = (active: boolean) =>
-  cn(
-    "text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-    active
-      ? "bg-accent text-accent-foreground"
-      : "hover:bg-accent active:bg-accent/80 text-foreground",
-  );
 
 export function Navbar({
   cartCount = 0,
@@ -43,152 +24,63 @@ export function Navbar({
   onNavigate,
   overlayOnHero = false,
 }: NavbarProps = {}) {
-  const handleNavigate = (to: string) => {
-    onNavigate?.(to);
-  };
+  const handleNavigate = (to: string) => onNavigate?.(to);
+
+  const linkClasses = (active: boolean) =>
+    cn(
+      "inline-flex h-10 items-center justify-center rounded-md px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+      active
+        ? "bg-accent text-accent-foreground"
+        : "text-foreground hover:bg-accent/70",
+    );
 
   return (
     <>
       <a
         href="#main-content"
-        className={cn(
-          "sr-only",
-          "focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50",
-          "focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground",
-          "focus:rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-        )}
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
       >
         Skip to content
       </a>
 
       <header
         className={cn(
-          "z-40 border-b",
+          "z-40 w-full border-b",
           overlayOnHero
-            ? "absolute inset-x-0 top-0 border-white/20 bg-background/15 backdrop-blur-sm"
-            : "sticky top-0 border-border bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60",
+            ? "absolute inset-x-0 top-0 border-white/20 bg-background/15"
+            : "sticky top-0 border-border bg-background",
         )}
       >
-        <div className="mx-auto flex h-16 w-full items-center px-6 md:px-10 gap-4">
-          <div className="flex items-center gap-8 shrink-0">
-            <Sheet>
-              <SheetTrigger asChild>
-                <LiquidButton
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  aria-label="Open navigation menu"
-                  className="hidden md:flex focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                >
-                  <Menu className="h-5 w-5" />
-                </LiquidButton>
-              </SheetTrigger>
-              <SheetOverlay />
-              <SheetContent side="right" className="w-80">
-                <SheetHeader className="border-b border-border pb-4">
-                  <LiquidButton
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => handleNavigate("home")}
-                    className="font-semibold tracking-tight justify-between w-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                  >
-                    TIAH
-                  </LiquidButton>
-                  <SheetClose asChild>
-                    <LiquidButton
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      className="rounded-full p-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                      aria-label="Close menu"
-                    >
-                      <XIcon className="h-4 w-4" />
-                    </LiquidButton>
-                  </SheetClose>
-                </SheetHeader>
-                <nav className="flex-1 p-6 space-y-2">
-                  {NAV_LINKS.map((link) => (
-                    <LiquidButton
-                      key={link.to}
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      className={cn(
-                        "text-left font-medium h-9 px-4 rounded-lg",
-                        navLinkClasses(isActive(link.to, activeTo)),
-                      )}
-                      onClick={() => handleNavigate(link.to)}
-                      aria-current={isActive(link.to, activeTo) ? "page" : undefined}
-                    >
-                      {link.label}
-                    </LiquidButton>
-                  ))}
-                </nav>
-                <div className="p-6 border-t border-border">
-                  <ThemeToggle />
-                  <LiquidButton
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className="w-full mt-4 relative focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                    aria-label={`Cart, ${cartCount} items`}
-                  >
-                    <ShoppingBag className="h-4 w-4 mr-2" />
-                    Cart
-                    {cartCount > 0 && (
-                      <span className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center">
-                        {cartCount}
-                      </span>
-                    )}
-                  </LiquidButton>
-                </div>
-              </SheetContent>
-            </Sheet>
-
-            <LiquidButton
-              variant="ghost"
-              size="sm"
-              onClick={() => handleNavigate("home")}
-              className="font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            >
-              TIAH
-            </LiquidButton>
-          </div>
-
-          <div className="hidden md:flex flex-1 items-center justify-center gap-1">
-            {NAV_LINKS.map((link) => (
-              <LiquidButton
-                key={link.to}
-                type="button"
-                variant="ghost"
-                size="sm"
-                className={navLinkClasses(isActive(link.to, activeTo))}
-                onClick={() => handleNavigate(link.to)}
-                aria-current={isActive(link.to, activeTo) ? "page" : undefined}
-              >
-                {link.label}
-              </LiquidButton>
-            ))}
-          </div>
-          <div className="hidden md:flex items-center gap-1 shrink-0">
-            <ThemeToggle />
-            <LiquidButton
+        <nav
+          aria-label="Main navigation"
+          className="mx-auto flex h-16 w-full max-w-7xl items-center justify-center gap-1 px-3 sm:gap-3 sm:px-6 md:px-10"
+        >
+          {NAV_LINKS.map((link) => (
+            <button
+              key={link.to}
               type="button"
-              variant="outline"
-              size="sm"
-              className="relative focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-              aria-label={`Cart, ${cartCount} items`}
+              className={linkClasses(isActive(link.to, activeTo))}
+              onClick={() => handleNavigate(link.to)}
+              aria-current={isActive(link.to, activeTo) ? "page" : undefined}
             >
-              <ShoppingBag className="h-4 w-4 mr-2" />
-              Cart
-              {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center">
-                  {cartCount}
-                </span>
-              )}
-            </LiquidButton>
-          </div>
-        </div>
+              {link.label}
+            </button>
+          ))}
+
+          <button
+            type="button"
+            className="relative inline-flex h-10 items-center justify-center gap-2 rounded-md border border-current/25 px-3 text-sm font-medium text-foreground transition-colors hover:bg-accent/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-4"
+            aria-label={`Add to cart, ${cartCount} items in cart`}
+          >
+            <ShoppingBag className="h-4 w-4" />
+            <span>Add to cart</span>
+            {cartCount > 0 && (
+              <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs text-primary-foreground">
+                {cartCount}
+              </span>
+            )}
+          </button>
+        </nav>
       </header>
     </>
   );
