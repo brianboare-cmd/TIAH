@@ -1,0 +1,43 @@
+"use client";
+
+import * as React from "react";
+import { Ecommerce04 } from "./Ecommerce04";
+import { HomePage } from "./HomePage";
+import { Navbar } from "./Navbar";
+
+type View = "home" | "store" | "loading" | "error";
+
+interface StorePageProps {
+  initialView?: View;
+}
+
+export function StorePage({ initialView = "home" }: StorePageProps) {
+  const [view, setView] = React.useState<View>(initialView);
+
+  const navigateTo = (next: View) => setView(next);
+
+  const renderPage = () => {
+    if (view === "loading") return <HomePage loading />;
+    if (view === "error") return <HomePage error />;
+    if (view === "store") return <Ecommerce04 />;
+    return <HomePage />;
+  };
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Navbar
+        cartCount={0}
+        activeTo={view}
+        onNavigate={(to) => {
+          if (to === "home") navigateTo("home");
+          if (to === "store") {
+            navigateTo("loading");
+            setTimeout(() => navigateTo("store"), 800);
+          }
+        }}
+      />
+
+      <main id="main-content" className="pt-16">{renderPage()}</main>
+    </div>
+  );
+}
