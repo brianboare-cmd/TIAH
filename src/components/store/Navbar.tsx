@@ -17,6 +17,7 @@ interface NavbarProps {
   cartCount?: number;
   activeTo?: string;
   onNavigate?: (to: string) => void;
+  overlayOnHero?: boolean;
 }
 
 const NAV_LINKS = [
@@ -40,6 +41,7 @@ export function Navbar({
   cartCount = 0,
   activeTo,
   onNavigate,
+  overlayOnHero = false,
 }: NavbarProps = {}) {
   const handleNavigate = (to: string) => {
     onNavigate?.(to);
@@ -61,8 +63,10 @@ export function Navbar({
 
       <header
         className={cn(
-          "sticky top-0 z-40 border-b border-border",
-          "bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60",
+          "z-40 border-b",
+          overlayOnHero
+            ? "absolute inset-x-0 top-0 border-white/20 bg-background/15 backdrop-blur-sm"
+            : "sticky top-0 border-border bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60",
         )}
       >
         <div className="mx-auto flex h-16 w-full items-center px-6 md:px-10 gap-4">
