@@ -7,10 +7,7 @@ import {
   Globe2,
   HandHeart,
   Leaf,
-  Menu,
   MoveRight,
-  ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
