@@ -26,6 +26,7 @@ export function StorePage({ initialView = "home" }: StorePageProps) {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar
+        overlayOnHero={view === "home"}
         cartCount={0}
         activeTo={view}
         onNavigate={(to) => {
@@ -37,7 +38,7 @@ export function StorePage({ initialView = "home" }: StorePageProps) {
         }}
       />
 
-      <main id="main-content" className="pt-16">{renderPage()}</main>
+      <main id="main-content">{renderPage()}</main>
     </div>
   );
 }
