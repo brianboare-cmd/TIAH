@@ -22,166 +22,78 @@ interface NavbarProps {
 const NAV_LINKS = [
   { label: "Home", to: "home" },
   { label: "Shop", to: "store" },
-  { label: "Categories", to: "categories" },
-  { label: "About", to: "about" },
+  { label: "Collections", to: "collections" },
+  { label: "Our story", to: "our-story" },
 ] as const;
 
 const isActive = (to: string, activeTo: string | undefined) => to === activeTo;
 
 const navLinkClasses = (active: boolean) =>
   cn(
-    "text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-    active
-      ? "bg-accent text-accent-foreground"
-      : "hover:bg-accent active:bg-accent/80 text-foreground",
+    "text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+    active ? "text-[#8a6846]" : "text-foreground/80 hover:text-[#8a6846]",
   );
 
-export function Navbar({
-  cartCount = 0,
-  activeTo,
-  onNavigate,
-}: NavbarProps = {}) {
-  const handleNavigate = (to: string) => {
-    onNavigate?.(to);
-  };
+export function Navbar({ cartCount = 0, activeTo, onNavigate }: NavbarProps = {}) {
+  const handleNavigate = (to: string) => onNavigate?.(to);
 
   return (
     <>
-      <a
-        href="#main-content"
-        className={cn(
-          "sr-only",
-          "focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50",
-          "focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground",
-          "focus:rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-        )}
-      >
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
         Skip to content
       </a>
-
-      <header
-        className={cn(
-          "sticky top-0 z-40 border-b border-border",
-          "bg-background/80 backdrop-blur supports-[backdrop-blur]:bg-background/60",
-        )}
-      >
-        <div className="mx-auto flex h-16 w-full items-center px-6 md:px-10 gap-4">
-          <div className="flex items-center gap-8 shrink-0">
+      <header className="sticky top-0 z-40 border-b border-[#ded5c6] bg-[#f5f0e7]/95 text-[#25251f] backdrop-blur">
+        <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-6 md:px-12 lg:px-20">
+          <div className="flex items-center gap-3">
             <Sheet>
               <SheetTrigger asChild>
-                <LiquidButton
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  aria-label="Open navigation menu"
-                  className="hidden md:flex focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                >
+                <LiquidButton type="button" variant="ghost" size="sm" aria-label="Open navigation menu" className="md:hidden">
                   <Menu className="h-5 w-5" />
                 </LiquidButton>
               </SheetTrigger>
               <SheetOverlay />
-              <SheetContent side="right" className="w-80">
-                <SheetHeader className="border-b border-border pb-4">
-                  <LiquidButton
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => handleNavigate("home")}
-                    className="font-semibold tracking-tight justify-between w-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                  >
-                    TIAH
-                  </LiquidButton>
+              <SheetContent side="right" className="w-80 bg-[#f5f0e7] text-[#25251f]">
+                <SheetHeader className="border-b border-[#ded5c6] pb-4">
+                  <span className="font-serif text-2xl font-semibold tracking-[0.12em]">TIAH</span>
                   <SheetClose asChild>
-                    <LiquidButton
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      className="rounded-full p-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                      aria-label="Close menu"
-                    >
+                    <LiquidButton type="button" variant="ghost" size="sm" className="rounded-full p-2" aria-label="Close menu">
                       <XIcon className="h-4 w-4" />
                     </LiquidButton>
                   </SheetClose>
                 </SheetHeader>
-                <nav className="flex-1 p-6 space-y-2">
+                <nav className="flex-1 space-y-2 p-6">
                   {NAV_LINKS.map((link) => (
-                    <LiquidButton
-                      key={link.to}
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      className={cn(
-                        "text-left font-medium h-9 px-4 rounded-lg",
-                        navLinkClasses(isActive(link.to, activeTo)),
-                      )}
-                      onClick={() => handleNavigate(link.to)}
-                      aria-current={isActive(link.to, activeTo) ? "page" : undefined}
-                    >
+                    <LiquidButton key={link.to} type="button" variant="ghost" size="sm" className="h-10 w-full justify-start rounded-lg px-4 text-left" onClick={() => handleNavigate(link.to)} aria-current={isActive(link.to, activeTo) ? "page" : undefined}>
                       {link.label}
                     </LiquidButton>
                   ))}
                 </nav>
-                <div className="p-6 border-t border-border">
+                <div className="border-t border-[#ded5c6] p-6">
                   <ThemeToggle />
-                  <LiquidButton
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className="w-full mt-4 relative focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                    aria-label={`Cart, ${cartCount} items`}
-                  >
-                    <ShoppingBag className="h-4 w-4 mr-2" />
-                    Cart
-                    {cartCount > 0 && (
-                      <span className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center">
-                        {cartCount}
-                      </span>
-                    )}
+                  <LiquidButton type="button" variant="outline" size="sm" className="relative mt-4 w-full" aria-label={`Cart, ${cartCount} items`}>
+                    <ShoppingBag className="mr-2 h-4 w-4" /> Cart
+                    {cartCount > 0 && <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#263d35] text-xs text-white">{cartCount}</span>}
                   </LiquidButton>
                 </div>
               </SheetContent>
             </Sheet>
-
-            <LiquidButton
-              variant="ghost"
-              size="sm"
-              onClick={() => handleNavigate("home")}
-              className="font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            >
-              TIAH
-            </LiquidButton>
+            <button type="button" onClick={() => handleNavigate("home")} className="text-left">
+              <span className="block font-serif text-[27px] font-semibold leading-none tracking-[0.12em]">TIAH</span>
+              <span className="mt-1 hidden text-[8px] uppercase tracking-[0.24em] text-[#8a6846] sm:block">Ghanaian heritage</span>
+            </button>
           </div>
-
-          <div className="hidden md:flex flex-1 items-center justify-center gap-1">
+          <nav className="hidden items-center gap-8 md:flex">
             {NAV_LINKS.map((link) => (
-              <LiquidButton
-                key={link.to}
-                type="button"
-                variant="ghost"
-                size="sm"
-                className={navLinkClasses(isActive(link.to, activeTo))}
-                onClick={() => handleNavigate(link.to)}
-                aria-current={isActive(link.to, activeTo) ? "page" : undefined}
-              >
+              <button key={link.to} type="button" className={navLinkClasses(isActive(link.to, activeTo))} onClick={() => handleNavigate(link.to)} aria-current={isActive(link.to, activeTo) ? "page" : undefined}>
                 {link.label}
-              </LiquidButton>
+              </button>
             ))}
-          </div>
-          <div className="hidden md:flex items-center gap-1 shrink-0">
+          </nav>
+          <div className="flex items-center gap-2">
             <ThemeToggle />
-            <LiquidButton
-              type="button"
-              variant="outline"
-              size="sm"
-              className="relative focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-              aria-label={`Cart, ${cartCount} items`}
-            >
-              <ShoppingBag className="h-4 w-4 mr-2" />
-              Cart
-              {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center">
-                  {cartCount}
-                </span>
-              )}
+            <LiquidButton type="button" variant="outline" size="sm" className="relative rounded-none border-[#bdb3a4] bg-transparent text-[10px] font-semibold uppercase tracking-[0.12em]" aria-label={`Cart, ${cartCount} items`}>
+              <ShoppingBag className="mr-2 h-4 w-4" /> <span className="hidden sm:inline">Cart</span>
+              {cartCount > 0 && <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#263d35] text-xs text-white">{cartCount}</span>}
             </LiquidButton>
           </div>
         </div>
