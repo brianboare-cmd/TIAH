@@ -26,7 +26,6 @@ export function StorePage({ initialView = "home" }: StorePageProps) {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar
-        overlayOnHero={view === "home"}
         cartCount={0}
         activeTo={view}
         onNavigate={(to) => {
