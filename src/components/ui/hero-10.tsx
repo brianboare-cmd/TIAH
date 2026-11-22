@@ -25,7 +25,7 @@ export interface Hero10Props {
 
 const variantStyles = {
   standard: {
-    section: "py-20 sm:py-28",
+    section: "py-14 sm:py-16 md:py-20",
     title: "text-3xl sm:text-4xl md:text-5xl",
     description: "max-w-lg text-sm sm:text-base",
     header: "gap-5",
@@ -34,7 +34,7 @@ const variantStyles = {
     fanCard: "aspect-4/5",
   },
   compact: {
-    section: "py-14 sm:py-20",
+    section: "py-12 sm:py-14 md:py-16",
     title: "text-2xl sm:text-3xl md:text-4xl",
     description: "max-w-md text-sm",
     header: "gap-4",
@@ -210,7 +210,7 @@ export function Hero10({
 
   const ctasElement =
     (primaryCTA?.cta.ctaEnabled || secondaryCTA?.cta?.ctaEnabled) && (
-      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
+      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-3 sm:gap-x-4">
         {primaryCTA?.cta.ctaEnabled && <Cta cta={primaryCTA.cta} />}
         {secondaryCTA?.cta?.ctaEnabled && (
           <Cta
@@ -241,15 +241,15 @@ export function Hero10({
   return (
     <section
       className={cn(
-        "relative isolate w-full overflow-hidden",
+        "relative isolate min-h-[620px] w-full overflow-hidden sm:min-h-[680px]",
         backgroundImage ? undefined : "bg-background",
       )}
       style={
         backgroundImage
           ? {
               backgroundImage: `url(${backgroundImage})`,
-              backgroundSize: "100% 100%",
-              backgroundPosition: "center",
+              backgroundSize: "cover",
+              backgroundPosition: "center center",
               backgroundRepeat: "no-repeat",
             }
           : undefined
@@ -257,7 +257,7 @@ export function Hero10({
     >
       <motion.div
         className={cn(
-          "relative z-10 mx-auto flex max-w-6xl flex-col items-center px-6 text-center",
+          "relative z-10 mx-auto flex min-h-[620px] max-w-6xl flex-col items-center justify-center px-5 text-center sm:min-h-[680px] sm:px-6",
           vs.section,
           vs.content,
         )}
@@ -269,7 +269,7 @@ export function Hero10({
         <Reveal
           active={animate}
           className={cn(
-            "flex w-full max-w-2xl flex-col items-center",
+            "flex w-full max-w-3xl flex-col items-center",
             vs.header,
           )}
         >
