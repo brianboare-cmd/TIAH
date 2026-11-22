@@ -14,36 +14,30 @@ interface StorePageProps {
 export function StorePage({ initialView = "home" }: StorePageProps) {
   const [view, setView] = React.useState<View>(initialView);
 
-  const navigateTo = (next: string) => {
-    if (next === "home") {
-      setView("home");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-    if (next === "store" || next === "collections") {
-      setView("store");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-    if (next === "our-story") {
-      if (view !== "home") setView("home");
-      window.setTimeout(() => {
-        document.getElementById("our-story")?.scrollIntoView({ behavior: "smooth" });
-      }, 50);
-    }
-  };
+  const navigateTo = (next: View) => setView(next);
 
   const renderPage = () => {
     if (view === "loading") return <HomePage loading />;
     if (view === "error") return <HomePage error />;
     if (view === "store") return <Ecommerce04 />;
-    return <HomePage onNavigate={navigateTo} />;
+    return <HomePage />;
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f0e7] text-[#25251f]">
-      <Navbar cartCount={0} activeTo={view} onNavigate={navigateTo} />
-      <main id="main-content">{renderPage()}</main>
+    <div className="min-h-screen bg-background text-foreground">
+      <Navbar
+        cartCount={0}
+        activeTo={view}
+        onNavigate={(to) => {
+          if (to === "home") navigateTo("home");
+          if (to === "store") {
+            navigateTo("loading");
+            setTimeout(() => navigateTo("store"), 800);
+          }
+        }}
+      />
+
+      <main id="main-content" className="pt-16">{renderPage()}</main>
     </div>
   );
 }
