@@ -17,8 +17,9 @@ export interface Hero10Props {
   images: string[];
   imageAlts?: string[];
   animation?: "none" | "subtle";
-  primaryCTA: CtaProps;
+  primaryCTA?: CtaProps;
   secondaryCTA?: CtaProps;
+  customCTA?: React.ReactNode;
   variant?: "standard" | "compact";
   backgroundImage?: string;
 }
@@ -173,6 +174,7 @@ export function Hero10({
   animation = "none",
   primaryCTA,
   secondaryCTA,
+  customCTA,
   variant = "standard",
   backgroundImage,
 }: Readonly<Hero10Props>) {
@@ -209,9 +211,9 @@ export function Hero10({
   );
 
   const ctasElement =
-    (primaryCTA?.cta.ctaEnabled || secondaryCTA?.cta?.ctaEnabled) && (
+    (customCTA || primaryCTA?.cta.ctaEnabled || secondaryCTA?.cta?.ctaEnabled) && (
       <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-3 sm:gap-x-4">
-        {primaryCTA?.cta.ctaEnabled && <Cta cta={primaryCTA.cta} />}
+        {customCTA ?? (primaryCTA?.cta.ctaEnabled && <Cta cta={primaryCTA.cta} />)}
         {secondaryCTA?.cta?.ctaEnabled && (
           <Cta
             cta={{
