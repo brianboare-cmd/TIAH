@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Hero10 } from "@/components/ui/hero-10";
+import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 
 const ENTER =
   "animate-in fade-in slide-in-from-bottom-4 duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] fill-mode-both motion-reduce:animate-none";
@@ -104,24 +105,18 @@ export function HomePage({ loading = false, error = false }: HomePageProps) {
             animation="subtle"
             variant="standard"
             backgroundImage="/herobackground.png"
-            primaryCTA={{
-              cta: {
-                ctaEnabled: true,
-                text: "Shop new arrivals",
-                link: "#",
-                variant: "default",
-                size: "lg",
-              },
-            }}
-            secondaryCTA={{
-              cta: {
-                ctaEnabled: true,
-                text: "View all categories",
-                link: "#",
-                variant: "outline",
-                size: "lg",
-              },
-            }}
+            customCTA={
+              <InteractiveHoverButton
+                text="Shop now"
+                type="button"
+                onClick={() =>
+                  document
+                    .querySelector('[data-slot="home-featured"]')
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                }
+                aria-label="Shop now"
+              />
+            }
           />
           <FeaturedProducts />
           <Categories />
