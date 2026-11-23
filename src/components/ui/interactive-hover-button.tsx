@@ -6,18 +6,18 @@ import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface InteractiveHoverButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   text?: string;
 }
 
 const InteractiveHoverButton = React.forwardRef<
-  HTMLButtonElement,
+  HTMLAnchorElement,
   InteractiveHoverButtonProps
->(({ text = "Button", className, type = "button", ...props }, ref) => {
+>(({ text = "Button", className, href = "/shop", ...props }, ref) => {
   return (
-    <button
+    <a
       ref={ref}
-      type={type}
+      href={href}
       className={cn(
         "group relative inline-flex w-40 cursor-pointer items-center justify-center overflow-hidden rounded-full border bg-background p-2.5 text-center font-semibold no-underline",
         className,
@@ -46,7 +46,7 @@ const InteractiveHoverButton = React.forwardRef<
         <ArrowRight aria-hidden="true" />
       </span>
       <span className="pointer-events-none absolute left-[20%] top-[40%] z-0 h-2 w-2 scale-[1] rounded-lg bg-primary transition-all duration-300 group-hover:left-0 group-hover:top-0 group-hover:h-full group-hover:w-full group-hover:scale-[1.8]" />
-    </button>
+    </a>
   );
 });
 
