@@ -95,12 +95,9 @@ export function HomePage({ loading = false, error = false }: HomePageProps) {
       ) : (
         <>
           <Hero10
-            title="Everyday gear for better days."
-            description={
-              "Bags, bottles and small tech we use every day. Free shipping over $200 and free returns for 60 days."
-            }
-            socialProof="Trusted by 2k+ product teams"
-            images={["/Hero1.png", "/Hero2.png", "/Hero3.png"]}
+            title="Wear Ghana. Wear Heritage."
+            description=""
+images={["/Hero1.png", "/Hero2.png", "/Hero3.png"]}
             imageAlts={["Hero image 1", "Hero image 2", "Hero image 3"]}
             animation="subtle"
             variant="standard"
