@@ -65,13 +65,11 @@ const FEATURED: readonly Product[] = [
 interface HomePageProps {
   loading?: boolean;
   error?: boolean;
-  onShopClick?: () => void;
 }
 
 export function HomePage({
   loading = false,
   error = false,
-  onShopClick,
 }: HomePageProps) {
   if (error) {
     return (
