@@ -287,15 +287,15 @@ export function Hero10({
 
         <div className={cn("relative mx-auto w-full -translate-y-6 sm:-translate-y-8", vs.fan)}>
           {mediaElement}
-          {ctasElement && (
-            <div className="pointer-events-none absolute inset-0 z-[50] flex items-center justify-center">
-              <div className="pointer-events-auto relative z-[60] drop-shadow-xl">
-                {ctasElement}
-              </div>
-            </div>
-          )}
         </div>
       </motion.div>
+      {ctasElement && (
+        <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
+          <div className="pointer-events-auto drop-shadow-xl">
+            {ctasElement}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
