@@ -5,48 +5,20 @@ import { Ecommerce04 } from "./Ecommerce04";
 import { HomePage } from "./HomePage";
 import { Navbar } from "./Navbar";
 
-type Route = "home" | "shop" | "categories" | "cart";
+type Route = "home" | "shop" | "cart";
 
 const routePaths: Record<Route, string> = {
   home: "/",
   shop: "/shop",
-  categories: "/categories",
   cart: "/cart",
 };
 
 function routeFromPath(pathname: string): Route {
   if (pathname === "/shop" || pathname.startsWith("/shop/")) return "shop";
-  if (pathname === "/categories" || pathname.startsWith("/categories/")) return "categories";
   if (pathname === "/cart" || pathname.startsWith("/cart/")) return "cart";
   return "home";
 }
 
-function CategoriesPage() {
-  const categories = [
-    { name: "Smocks", description: "Traditional Ghanaian smocks and Fugu." },
-    { name: "Hand-woven fabrics", description: "Authentic fabrics woven by Ghanaian artisans." },
-  ];
-
-  return (
-    <section className="min-h-[60vh] bg-background py-16 md:py-24">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 md:px-10">
-        <div className="max-w-xl">
-          <p className="text-xs uppercase tracking-wide text-muted-foreground">Explore FUGU</p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Categories</h1>
-          <p className="mt-4 text-muted-foreground">Discover Ghanaian craftsmanship, from traditional smocks to hand-woven fabrics.</p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {categories.map((category) => (
-            <article key={category.name} className="rounded-xl border border-border p-6">
-              <h2 className="text-lg font-semibold">{category.name}</h2>
-              <p className="mt-2 text-sm text-muted-foreground">{category.description}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function CartPage() {
   return (
@@ -88,7 +60,6 @@ export function StorePage({ initialView = "home" }: StorePageProps) {
   const activeTo = route === "shop" ? "store" : route;
   const renderPage = () => {
     if (route === "shop") return <Ecommerce04 />;
-    if (route === "categories") return <CategoriesPage />;
     if (route === "cart") return <CartPage />;
     return <HomePage />;
   };
@@ -99,7 +70,7 @@ export function StorePage({ initialView = "home" }: StorePageProps) {
         cartCount={0}
         activeTo={activeTo}
         onNavigate={(to) => {
-          if (to === "home" || to === "store" || to === "categories" || to === "cart") {
+          if (to === "home" || to === "store" || to === "cart") {
             navigateTo(to === "store" ? "shop" : to);
           }
         }}
