@@ -4,6 +4,7 @@ import * as React from "react";
 import { Ecommerce04 } from "./Ecommerce04";
 import { HomePage } from "./HomePage";
 import { Navbar } from "./Navbar";
+import { MinimalFooter } from "../ui/minimal-footer";
 
 type Route = "home" | "shop" | "cart";
 
@@ -87,6 +88,7 @@ export function StorePage({ initialView = "home" }: StorePageProps) {
         }}
       />
       <main id="main-content">{renderPage()}</main>
+      <MinimalFooter />
     </div>
   );
 }
