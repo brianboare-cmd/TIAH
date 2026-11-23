@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { Cta, type CtaProps } from "@/components/ui/hero-10-utils/cta";
 
 export interface Hero10Props {
-  title: string;
+  title: React.ReactNode;
   titleLine2Prefix?: string;
   titleHighlight?: string;
   description: string;
