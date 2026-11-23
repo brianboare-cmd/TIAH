@@ -147,7 +147,7 @@ function FeaturedProducts() {
             <article
               key={product.id}
               data-slot="product-card"
-              className="flex flex-col gap-3"
+              className="relative flex flex-col gap-3"
             >
               <div className="relative aspect-[4/5] overflow-hidden rounded-md border border-border bg-muted group">
                 <img
