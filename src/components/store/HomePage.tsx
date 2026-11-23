@@ -95,7 +95,14 @@ export function HomePage({ loading = false, error = false }: HomePageProps) {
       ) : (
         <>
           <Hero10
-            title="Wear Ghana. Wear Heritage."
+            title={
+              <>
+                <span className="text-[#C65A00]">Wear</span>{" "}
+                <span className="text-[#173B78]">Ghana,</span>{" "}
+                <span className="text-[#16713B]">Wear</span>{" "}
+                <span className="text-[#252525]">Heritage.</span>
+              </>
+            }
             description=""
 images={["/Hero1.png", "/Hero2.png", "/Hero3.png"]}
             imageAlts={["Hero image 1", "Hero image 2", "Hero image 3"]}
