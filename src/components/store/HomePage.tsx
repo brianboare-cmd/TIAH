@@ -65,10 +65,9 @@ const FEATURED: readonly Product[] = [
 interface HomePageProps {
   loading?: boolean;
   error?: boolean;
-  onShopClick?: () => void;
 }
 
-export function HomePage({ loading = false, error = false, onShopClick }: HomePageProps) {
+export function HomePage({ loading = false, error = false }: HomePageProps) {
   if (error) {
     return (
       <section className="bg-background py-24">
@@ -105,7 +104,7 @@ export function HomePage({ loading = false, error = false, onShopClick }: HomePa
               </>
             }
             description=""
-images={["/Hero1.png", "/Hero2.png", "/Hero3.png"]}
+            images={["/Hero1.png", "/Hero2.png", "/Hero3.png"]}
             imageAlts={["Hero image 1", "Hero image 2", "Hero image 3"]}
             animation="subtle"
             variant="standard"
