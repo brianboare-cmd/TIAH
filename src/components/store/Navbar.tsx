@@ -38,7 +38,7 @@ export function Navbar({
       </a>
       <NavBar
         items={items}
-        activeItem={activeTo === "store" ? "Shop" : activeTo === "categories" ? "Categories" : "Home"}
+        activeItem={activeTo === "store" ? "Shop" : activeTo === "categories" ? "Categories" : activeTo === "cart" ? "Add to cart" : "Home"}
       />
     </>
   );
