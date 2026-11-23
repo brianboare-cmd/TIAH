@@ -17,21 +17,21 @@ export function Navbar({
   onCartClick,
 }: NavbarProps = {}) {
   const items: NavItem[] = [
-    { name: "Home", url: "#home", icon: Home, onClick: () => onNavigate?.("home") },
-    { name: "Shop", url: "#shop", icon: Store, onClick: () => onNavigate?.("store") },
-    { name: "Categories", url: "#categories", icon: Grid2X2, onClick: () => onNavigate?.("categories") },
+    { name: "Home", url: "/", icon: Home, onClick: () => onNavigate?.("home") },
+    { name: "Shop", url: "/shop", icon: Store, onClick: () => onNavigate?.("store") },
+    { name: "Categories", url: "/categories", icon: Grid2X2, onClick: () => onNavigate?.("categories") },
     {
       name: cartCount > 0 ? `Add to cart (${cartCount})` : "Add to cart",
-      url: "#cart",
+      url: "/cart",
       icon: ShoppingBag,
-      onClick: onCartClick,
+      onClick: () => (onCartClick ? onCartClick() : onNavigate?.("cart")),
     },
   ];
 
   return (
     <>
       <a
-        href="#main-content"
+        href="/#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
       >
         Skip to content
