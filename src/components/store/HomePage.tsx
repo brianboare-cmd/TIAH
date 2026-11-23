@@ -117,7 +117,7 @@ export function HomePage({
             customCTA={
               <InteractiveHoverButton
                 text="Shop now"
-                onClick={onShopClick}
+                href="/shop"
                 aria-label="Shop now"
               />
             }
