@@ -97,8 +97,8 @@ export function HomePage({ loading = false, error = false }: HomePageProps) {
           <Hero10
             title={
               <>
-                <span className="text-[#C65A00]">Wear</span>{" "}
-                <span className="text-[#173B78]">Ghana,</span>{" "}
+                <span className="text-[#173B78]">Wear</span>{" "}
+                <span className="text-[#C65A00]">Ghana,</span>{" "}
                 <span className="text-[#16713B]">Wear</span>{" "}
                 <span className="text-[#252525]">Heritage.</span>
               </>
