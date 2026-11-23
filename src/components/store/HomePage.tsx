@@ -65,9 +65,14 @@ const FEATURED: readonly Product[] = [
 interface HomePageProps {
   loading?: boolean;
   error?: boolean;
+  onShopClick?: () => void;
 }
 
-export function HomePage({ loading = false, error = false }: HomePageProps) {
+export function HomePage({
+  loading = false,
+  error = false,
+  onShopClick,
+}: HomePageProps) {
   if (error) {
     return (
       <section className="bg-background py-24">
@@ -112,7 +117,7 @@ export function HomePage({ loading = false, error = false }: HomePageProps) {
             customCTA={
               <InteractiveHoverButton
                 text="Shop now"
-                href="#shop"
+                onClick={onShopClick}
                 aria-label="Shop now"
               />
             }
