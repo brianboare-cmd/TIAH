@@ -1,6 +1,6 @@
 "use client";
 
-import { Grid2X2, Home, ShoppingBag, Store } from "lucide-react";
+import { Home, ShoppingBag, Store } from "lucide-react";
 import { NavBar, type NavItem } from "@/components/ui/tubelight-navbar";
 
 interface NavbarProps {
@@ -19,7 +19,6 @@ export function Navbar({
   const items: NavItem[] = [
     { name: "Home", url: "/", icon: Home, onClick: () => onNavigate?.("home") },
     { name: "Shop", url: "/shop", icon: Store, onClick: () => onNavigate?.("store") },
-    { name: "Categories", url: "/categories", icon: Grid2X2, onClick: () => onNavigate?.("categories") },
     {
       name: cartCount > 0 ? `Add to cart (${cartCount})` : "Add to cart",
       url: "/cart",
@@ -38,7 +37,7 @@ export function Navbar({
       </a>
       <NavBar
         items={items}
-        activeItem={activeTo === "store" ? "Shop" : activeTo === "categories" ? "Categories" : activeTo === "cart" ? "Add to cart" : "Home"}
+        activeItem={activeTo === "store" ? "Shop" : activeTo === "cart" ? "Add to cart" : "Home"}
       />
     </>
   );
