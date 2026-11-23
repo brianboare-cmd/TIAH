@@ -114,7 +114,7 @@ images={["/Hero1.png", "/Hero2.png", "/Hero3.png"]}
               <InteractiveHoverButton
                 text="Shop now"
                 type="button"
-                onClick={onShopClick}
+                onClick={() => window.dispatchEvent(new Event("fugu:open-shop"))}
                 aria-label="Shop now"
               />
             }
