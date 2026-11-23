@@ -21,6 +21,12 @@ export function StorePage({ initialView = "home" }: StorePageProps) {
     setView("store");
   }, []);
 
+  React.useEffect(() => {
+    const openShop = () => handleShopNavigation();
+    window.addEventListener("fugu:open-shop", openShop);
+    return () => window.removeEventListener("fugu:open-shop", openShop);
+  }, [handleShopNavigation]);
+
   const renderPage = () => {
     if (view === "loading") return <HomePage loading />;
     if (view === "error") return <HomePage error />;
