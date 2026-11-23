@@ -66,6 +66,17 @@ export function StorePage({ initialView = "home" }: StorePageProps) {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <a
+        href="/"
+        aria-label="FUGU home"
+        className="fixed left-4 top-4 z-50 flex h-12 w-12 items-center justify-center sm:left-6 sm:top-5"
+        onClick={(event) => {
+          event.preventDefault();
+          navigateTo("home");
+        }}
+      >
+        <img src="/logo.png" alt="FUGU" className="h-full w-full object-contain" />
+      </a>
       <Navbar
         cartCount={0}
         activeTo={activeTo}
