@@ -90,7 +90,7 @@ export function StorePage({ initialView = "home" }: StorePageProps) {
     if (route === "shop") return <Ecommerce04 />;
     if (route === "categories") return <CategoriesPage />;
     if (route === "cart") return <CartPage />;
-    return <HomePage onShopClick={() => navigateTo("shop")} />;
+    return <HomePage />;
   };
 
   return (
