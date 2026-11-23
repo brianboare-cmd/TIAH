@@ -20,7 +20,10 @@ export function StorePage({ initialView = "home" }: StorePageProps) {
     if (view === "loading") return <HomePage loading />;
     if (view === "error") return <HomePage error />;
     if (view === "store") return <Ecommerce04 />;
-    return <HomePage />;
+    return <HomePage onShopClick={() => {
+      navigateTo("loading");
+      setTimeout(() => navigateTo("store"), 800);
+    }} />;
   };
 
   return (
