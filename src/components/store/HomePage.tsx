@@ -65,9 +65,10 @@ const FEATURED: readonly Product[] = [
 interface HomePageProps {
   loading?: boolean;
   error?: boolean;
+  onShopClick?: () => void;
 }
 
-export function HomePage({ loading = false, error = false }: HomePageProps) {
+export function HomePage({ loading = false, error = false, onShopClick }: HomePageProps) {
   if (error) {
     return (
       <section className="bg-background py-24">
@@ -113,11 +114,7 @@ images={["/Hero1.png", "/Hero2.png", "/Hero3.png"]}
               <InteractiveHoverButton
                 text="Shop now"
                 type="button"
-                onClick={() =>
-                  document
-                    .querySelector('[data-slot="home-featured"]')
-                    ?.scrollIntoView({ behavior: "smooth", block: "start" })
-                }
+                onClick={onShopClick}
                 aria-label="Shop now"
               />
             }
