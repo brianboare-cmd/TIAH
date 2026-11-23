@@ -16,17 +16,27 @@ export function StorePage({ initialView = "home" }: StorePageProps) {
 
   const navigateTo = (next: View) => setView(next);
 
-  // Both the navbar Shop item and the hero CTA use this exact action.
+  // The hero CTA is a native #shop link, so navigation also works without
+  // relying on a React click callback passing through animated layers.
+  React.useEffect(() => {
+    const handleHashChange = () => {
+      if (window.location.hash === "#shop") setView("store");
+      if (window.location.hash === "#home") setView("home");
+    };
+    window.addEventListener("hashchange", handleHashChange);
+    handleHashChange();
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
   const handleShopNavigation = React.useCallback(() => {
     setView("store");
   }, []);
-
 
   const renderPage = () => {
     if (view === "loading") return <HomePage loading />;
     if (view === "error") return <HomePage error />;
     if (view === "store") return <Ecommerce04 />;
-    return <HomePage onShopClick={handleShopNavigation} />;
+    return <HomePage />;
   };
 
   return (
