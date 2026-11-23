@@ -290,10 +290,8 @@ export function Hero10({
         </div>
       </motion.div>
       {ctasElement && (
-        <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
-          <div className="pointer-events-auto drop-shadow-xl">
-            {ctasElement}
-          </div>
+        <div className="absolute left-1/2 top-1/2 z-[100] -translate-x-1/2 -translate-y-1/2 pointer-events-auto drop-shadow-xl">
+          {ctasElement}
         </div>
       )}
     </section>
