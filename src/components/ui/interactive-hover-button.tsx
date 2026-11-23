@@ -19,7 +19,7 @@ const InteractiveHoverButton = React.forwardRef<
       ref={ref}
       href={href}
       className={cn(
-        "group relative inline-flex w-40 cursor-pointer items-center justify-center overflow-hidden rounded-full border bg-background p-2.5 text-center font-semibold no-underline",
+        "pointer-events-auto group relative inline-flex w-40 cursor-pointer items-center justify-center overflow-hidden rounded-full border bg-background p-2.5 text-center font-semibold no-underline",
         className,
       )}
       {...props}
