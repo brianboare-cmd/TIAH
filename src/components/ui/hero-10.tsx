@@ -279,12 +279,22 @@ export function Hero10({
           {descriptionElement}
         </Reveal>
 
-        <Reveal active={animate} className="flex flex-col items-center gap-4">
-          {ctasElement}
-          {socialProofElement}
-        </Reveal>
+        {socialProofElement && (
+          <Reveal active={animate} className="flex flex-col items-center gap-4">
+            {socialProofElement}
+          </Reveal>
+        )}
 
-        <div className={cn("mx-auto w-full", vs.fan)}>{mediaElement}</div>
+        <div className={cn("relative mx-auto w-full -translate-y-6 sm:-translate-y-8", vs.fan)}>
+          {mediaElement}
+          {ctasElement && (
+            <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
+              <div className="pointer-events-auto drop-shadow-xl">
+                {ctasElement}
+              </div>
+            </div>
+          )}
+        </div>
       </motion.div>
     </section>
   );
