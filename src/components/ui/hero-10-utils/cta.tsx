@@ -23,7 +23,7 @@ export function Cta({ cta }: CtaProps) {
     >
       <a
         href={cta.link || "#"}
-        className="after:absolute after:inset-0 focus-visible:outline-none"
+        className="pointer-events-auto focus-visible:outline-none"
       >
         {cta.text}
       </a>
