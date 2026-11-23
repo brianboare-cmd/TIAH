@@ -243,7 +243,7 @@ export function Hero10({
   return (
     <section
       className={cn(
-        "relative isolate min-h-[620px] w-full overflow-hidden sm:min-h-[680px]",
+        "pointer-events-none relative isolate min-h-[620px] w-full overflow-hidden sm:min-h-[680px]",
         backgroundImage ? undefined : "bg-background",
       )}
       style={
@@ -290,7 +290,7 @@ export function Hero10({
         </div>
       </motion.div>
       {ctasElement && (
-        <div className="absolute left-1/2 top-1/2 z-[100] -translate-x-1/2 -translate-y-1/2 pointer-events-auto drop-shadow-xl">
+        <div className="pointer-events-none absolute left-1/2 top-1/2 z-[100] -translate-x-1/2 -translate-y-1/2 drop-shadow-xl">
           {ctasElement}
         </div>
       )}
