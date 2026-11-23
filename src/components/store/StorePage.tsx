@@ -16,14 +16,16 @@ export function StorePage({ initialView = "home" }: StorePageProps) {
 
   const navigateTo = (next: View) => setView(next);
 
+  // Both the navbar Shop item and the hero CTA use this exact action.
+  const handleShopNavigation = React.useCallback(() => {
+    setView("store");
+  }, []);
+
   const renderPage = () => {
     if (view === "loading") return <HomePage loading />;
     if (view === "error") return <HomePage error />;
     if (view === "store") return <Ecommerce04 />;
-    return <HomePage onShopClick={() => {
-      navigateTo("loading");
-      setTimeout(() => navigateTo("store"), 800);
-    }} />;
+    return <HomePage onShopClick={handleShopNavigation} />;
   };
 
   return (
@@ -33,10 +35,7 @@ export function StorePage({ initialView = "home" }: StorePageProps) {
         activeTo={view}
         onNavigate={(to) => {
           if (to === "home") navigateTo("home");
-          if (to === "store") {
-            navigateTo("loading");
-            setTimeout(() => navigateTo("store"), 800);
-          }
+          if (to === "store") handleShopNavigation();
         }}
       />
 
