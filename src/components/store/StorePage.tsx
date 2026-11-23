@@ -45,7 +45,10 @@ export function StorePage({ initialView = "home" }: StorePageProps) {
         cartCount={0}
         activeTo={view}
         onNavigate={(to) => {
-          if (to === "home") navigateTo("home");
+          if (to === "home") {
+            navigateTo("home");
+            window.location.hash = "home";
+          }
           if (to === "store") handleShopNavigation();
         }}
       />
